@@ -9,7 +9,7 @@ The tone is bright, happy, gentle, silly and warm. Nobody is ever scary or mean.
 
 ## The weekly job (checklist)
 1. **Pick a theme.** Pick the season, a holiday or an everyday toddler thing (bath time, snow, the farm, a lost toy, the beach, a birthday). Read the titles in `content/catalog.json` and choose something different.
-2. **Create `content/episodes/<YYYY-MM-DD>-<slug>/episode.json`.** The date is the coming Monday. The folder name must equal `id`.
+2. **Create `content/episodes/<YYYY-MM-DD>-<slug>/episode.json`.** Use today's date (the publish date), so newer episodes sort first in the menu. The folder name must equal `id`.
 3. **Use only existing art.** List it with `python3 tools/validate.py --list-art`.
 4. **Build the audio and validate:**
    ```sh
