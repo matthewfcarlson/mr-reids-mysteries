@@ -13,10 +13,10 @@ The tone is bright, happy, gentle, silly and warm. Nobody is ever scary or mean.
 3. **Use only existing art.** List it with `python3 tools/validate.py --list-art`.
 4. **Build the audio and validate:**
    ```sh
-   python3 -m venv .venv && .venv/bin/pip install piper-tts   # first time only
+   bash tools/setup.sh                 # first time only: venv + Piper TTS + ffmpeg fallback + headless Chromium
    .venv/bin/python tools/build.py
    ```
-   This renders every spoken line to `audio/*.ogg` with Piper TTS, writes the manifests and `content/catalog.json`, and runs the validator. You also need `ffmpeg`. Voice models download to `~/.cache/mr-reid-voices`.
+   This renders every spoken line to `audio/*.ogg` with Piper TTS, writes the manifests and `content/catalog.json`, and runs the validator. Voice models download from Hugging Face to `~/.cache/mr-reid-voices`.
 5. **Check the play-time estimate** the validator prints. It must be **≥ 15 and ≤ 30 minutes**; aim for about 18–22.
 6. **Playtest in headless Chrome.** The test auto-plays every puzzle:
    ```sh

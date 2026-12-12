@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
 """Build content: render spoken audio for every line, write audio manifests and content/catalog.json.
 
-Requirements (on the authoring machine, NOT the handheld):
-  - ffmpeg on PATH
-  - piper-tts:  python3 -m venv .venv && .venv/bin/pip install piper-tts
-    then run with .venv/bin/python tools/build.py  (or let tools/build.sh do that)
+Requirements (on the authoring machine, NOT the handheld): run tools/setup.sh once, which makes
+.venv with piper-tts and imageio-ffmpeg (a bundled ffmpeg, used if ffmpeg isn't on PATH).
+Then: .venv/bin/python tools/build.py
 Voice models download automatically to ~/.cache/mr-reid-voices (about 60 MB each).
 
 Usage:
@@ -67,6 +66,22 @@ def voice_for(who, ep_voices, actor_art):
     return name, spec
 
 
+def ffmpeg_exe():
+    exe = shutil.which('ffmpeg')
+    if exe:
+        return exe
+    try:
+        import imageio_ffmpeg  # pip install imageio-ffmpeg (bundled static ffmpeg)
+        return imageio_ffmpeg.get_ffmpeg_exe()
+    except ImportError:
+        sys.exit('ffmpeg not found. Install it, or: .venv/bin/pip install imageio-ffmpeg')
+
+
+def wav_seconds(path):
+    with wave.open(path, 'rb') as w:
+        return w.getnframes() / float(w.getframerate())
+
+
 def render(text, spec, out_path):
     """Synthesize text with Piper, pitch-shift with ffmpeg, encode to Ogg Opus."""
     from piper import SynthesisConfig  # noqa
@@ -81,18 +96,21 @@ def render(text, spec, out_path):
         if abs(p - 1.0) > 0.001:
             filters.append(f'asetrate={int(SAMPLE_RATE * p)},aresample={SAMPLE_RATE},atempo={1 / p:.4f}')
         filters.append('apad=pad_dur=0.15')
-        subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', wav, '-af', ','.join(filters),
-                        '-c:a', 'libopus', '-b:a', '32k', '-ac', '1', out_path], check=True)
-    return duration(out_path)
+        ff = ffmpeg_exe()
+        processed = os.path.join(td, 'b.wav')
+        subprocess.run([ff, '-loglevel', 'error', '-y', '-i', wav, '-af', ','.join(filters),
+                        '-ac', '1', '-ar', str(SAMPLE_RATE), processed], check=True)
+        subprocess.run([ff, '-loglevel', 'error', '-y', '-i', processed,
+                        '-c:a', 'libopus', '-b:a', '32k', out_path], check=True)
+        return round(wav_seconds(processed), 2)
 
 
 def duration(path):
-    r = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', path],
-                       capture_output=True, text=True)
-    try:
-        return round(float(r.stdout.strip()), 2)
-    except ValueError:
-        return 0.0
+    """Duration of an existing .ogg (used when the manifest lacks it)."""
+    with tempfile.TemporaryDirectory() as td:
+        tmp = os.path.join(td, 'd.wav')
+        subprocess.run([ffmpeg_exe(), '-loglevel', 'error', '-y', '-i', path, tmp], check=True)
+        return round(wav_seconds(tmp), 2)
 
 
 def actor_arts(ep):
@@ -161,8 +179,8 @@ def main():
     args = sys.argv[1:]
     do_audio = '--no-audio' not in args
     clean = '--clean' in args
-    if do_audio and not shutil.which('ffmpeg'):
-        sys.exit('ffmpeg is required')
+    if do_audio:
+        ffmpeg_exe()
 
     ep_root = os.path.join(CONTENT, 'episodes')
     catalog = []

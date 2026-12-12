@@ -21,7 +21,17 @@ const has = k => args.includes(k);
 const CHROME = process.env.CHROME || [
   '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
   '/usr/bin/google-chrome', '/usr/bin/google-chrome-stable', '/usr/bin/chromium', '/usr/bin/chromium-browser',
-].find(p => fs.existsSync(p));
+  ...playwrightChromes(),
+].find(p => p && fs.existsSync(p));
+function playwrightChromes() {
+  // `npx playwright install chromium` puts a browser here (used on CI / cloud machines)
+  const base = path.join(os.homedir(), '.cache', 'ms-playwright');
+  if (!fs.existsSync(base)) return [];
+  return fs.readdirSync(base).sort().reverse().flatMap(d => [
+    path.join(base, d, 'chrome-linux64', 'chrome'), path.join(base, d, 'chrome-linux', 'chrome'),
+    path.join(base, d, 'chrome-linux64', 'headless_shell'), path.join(base, d, 'chrome-headless-shell-linux64', 'chrome-headless-shell'),
+  ]);
+}
 if (!CHROME) { console.error('Chrome not found; set CHROME=...'); process.exit(2); }
 
 const freePort = () => new Promise(r => { const s = net.createServer(); s.listen(0, () => { const p = s.address().port; s.close(() => r(p)); }); });
@@ -32,7 +42,7 @@ const server = spawn('python3', ['-m', 'http.server', String(httpPort), '--bind'
 const dbgPort = await freePort();
 const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'mrm-chrome-'));
 const chrome = spawn(CHROME, [
-  '--headless=new', '--disable-gpu', '--hide-scrollbars', '--mute-audio', '--no-first-run',
+  '--headless=new', '--disable-gpu', '--no-sandbox', '--disable-dev-shm-usage', '--hide-scrollbars', '--mute-audio', '--no-first-run',
   `--remote-debugging-port=${dbgPort}`, `--user-data-dir=${profile}`, '--window-size=1600,900', 'about:blank',
 ], { stdio: 'ignore' });
 
