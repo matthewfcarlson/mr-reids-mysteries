@@ -1,0 +1,19 @@
+{
+  "great": ["Great job!", "You did it!", "Hooray!", "Super sleuthing!", "Wow! Amazing!", "Yay! That's right!", "Brilliant, detective!"],
+  "tryAgain": ["Hmm, not that one. Let's try again!", "Oopsie! Try another one!", "Ooh, so close! Try again!", "Not quite! Let's look again."],
+  "found": ["You found one!", "There's one!", "Good eye!", "Ooh, found it!", "Got it!"],
+  "oneMore": ["Just one more!", "One more to find!"],
+  "notThat": ["Hmm, that's not it!", "Silly! Keep looking!", "Not that one! Keep looking."],
+  "hint": ["Need a hint? Look at the wiggly one!", "Psst! Try the wiggly one!"],
+  "hintFind": ["Look closely! Something is wiggling!", "Hmm, where could it be? Look for the wiggle!"],
+  "hintPath": ["Press the shiny one!", "Follow the glowing step!"],
+  "hintCount": ["Press each one to count it!", "Let's count! Press the wiggly one!"],
+  "numbers": ["One!", "Two!", "Three!", "Four!", "Five!", "Six!", "Seven!", "Eight!", "Nine!", "Ten!"],
+  "pickMystery": "Which mystery should we solve today?",
+  "nextMystery": "Mystery solved! Are you ready for the next one?",
+  "sticker": "Hooray! You earned a sticker!",
+  "stickerBook": "Look at all your stickers!",
+  "stickerBookEmpty": "Solve a mystery to earn your first sticker!",
+  "bye": "Bye bye, detectives! See you next time!",
+  "welcome": "Mister Reid's Mysteries!"
+}

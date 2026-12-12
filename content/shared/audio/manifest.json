@@ -1,0 +1,234 @@
+{
+ "lines": {
+  "narrator|Brilliant, detective!": {
+   "dur": 1.96,
+   "file": "a2c206eae87a.ogg",
+   "voice": "narrator"
+  },
+  "narrator|Bye bye, detectives! See you next time!": {
+   "dur": 4.28,
+   "file": "02d1792ed6d2.ogg",
+   "voice": "narrator"
+  },
+  "narrator|Eight!": {
+   "dur": 0.9,
+   "file": "40c067df4a42.ogg",
+   "voice": "narrator"
+  },
+  "narrator|Five!": {
+   "dur": 1.15,
+   "file": "3f4a70f5f0ef.ogg",
+   "voice": "narrator"
+  },
+  "narrator|Follow the glowing step!": {
+   "dur": 2.15,
+   "file": "adb814bcaa73.ogg",
+   "voice": "narrator"
+  },
+  "narrator|Four!": {
+   "dur": 1.06,
+   "file": "3a6246cdc1f9.ogg",
+   "voice": "narrator"
+  },
+  "narrator|Good eye!": {
+   "dur": 1.12,
+   "file": "12bf52a5cd5b.ogg",
+   "voice": "narrator"
+  },
+  "narrator|Got it!": {
+   "dur": 1.12,
+   "file": "7402e4aa6bc4.ogg",
+   "voice": "narrator"
+  },
+  "narrator|Great job!": {
+   "dur": 1.37,
+   "file": "45cede42e69d.ogg",
+   "voice": "narrator"
+  },
+  "narrator|Hmm, not that one. Let's try again!": {
+   "dur": 4.02,
+   "file": "4a5a0d16ab82.ogg",
+   "voice": "narrator"
+  },
+  "narrator|Hmm, that's not it!": {
+   "dur": 1.75,
+   "file": "f01e3257c424.ogg",
+   "voice": "narrator"
+  },
+  "narrator|Hmm, where could it be? Look for the wiggle!": {
+   "dur": 3.66,
+   "file": "ccc920190d67.ogg",
+   "voice": "narrator"
+  },
+  "narrator|Hooray!": {
+   "dur": 1.09,
+   "file": "0d66919589bf.ogg",
+   "voice": "narrator"
+  },
+  "narrator|Hooray! You earned a sticker!": {
+   "dur": 2.87,
+   "file": "2f16fd4d2b16.ogg",
+   "voice": "narrator"
+  },
+  "narrator|Just one more!": {
+   "dur": 1.58,
+   "file": "4491c4e9f806.ogg",
+   "voice": "narrator"
+  },
+  "narrator|Let's count! Press the wiggly one!": {
+   "dur": 3.28,
+   "file": "d32ff96be41e.ogg",
+   "voice": "narrator"
+  },
+  "narrator|Look at all your stickers!": {
+   "dur": 2.11,
+   "file": "fdc28a54dd8c.ogg",
+   "voice": "narrator"
+  },
+  "narrator|Look closely! Something is wiggling!": {
+   "dur": 3.58,
+   "file": "50ad68e72aa6.ogg",
+   "voice": "narrator"
+  },
+  "narrator|Mister Reid's Mysteries!": {
+   "dur": 2.31,
+   "file": "6556f82204e8.ogg",
+   "voice": "narrator"
+  },
+  "narrator|Mystery solved! Are you ready for the next one?": {
+   "dur": 4.08,
+   "file": "706099aaae0a.ogg",
+   "voice": "narrator"
+  },
+  "narrator|Need a hint? Look at the wiggly one!": {
+   "dur": 3.49,
+   "file": "8d08478176b1.ogg",
+   "voice": "narrator"
+  },
+  "narrator|Nine!": {
+   "dur": 0.99,
+   "file": "1e050f1507f9.ogg",
+   "voice": "narrator"
+  },
+  "narrator|Not quite! Let's look again.": {
+   "dur": 3.16,
+   "file": "d013ea3652f6.ogg",
+   "voice": "narrator"
+  },
+  "narrator|Not that one! Keep looking.": {
+   "dur": 3.03,
+   "file": "92c48618ad82.ogg",
+   "voice": "narrator"
+  },
+  "narrator|One more to find!": {
+   "dur": 1.73,
+   "file": "8a063bcf43ce.ogg",
+   "voice": "narrator"
+  },
+  "narrator|One!": {
+   "dur": 0.85,
+   "file": "7e59d7e4c782.ogg",
+   "voice": "narrator"
+  },
+  "narrator|Ooh, found it!": {
+   "dur": 1.44,
+   "file": "0de96ef81104.ogg",
+   "voice": "narrator"
+  },
+  "narrator|Ooh, so close! Try again!": {
+   "dur": 3.45,
+   "file": "7e7ef688625a.ogg",
+   "voice": "narrator"
+  },
+  "narrator|Oopsie! Try another one!": {
+   "dur": 2.99,
+   "file": "07d5575c1ab6.ogg",
+   "voice": "narrator"
+  },
+  "narrator|Press each one to count it!": {
+   "dur": 2.06,
+   "file": "c4d55333beb1.ogg",
+   "voice": "narrator"
+  },
+  "narrator|Press the shiny one!": {
+   "dur": 2.03,
+   "file": "d2d9590cfce7.ogg",
+   "voice": "narrator"
+  },
+  "narrator|Psst! Try the wiggly one!": {
+   "dur": 2.96,
+   "file": "1d2000a35e53.ogg",
+   "voice": "narrator"
+  },
+  "narrator|Seven!": {
+   "dur": 1.08,
+   "file": "bfe1484a33df.ogg",
+   "voice": "narrator"
+  },
+  "narrator|Silly! Keep looking!": {
+   "dur": 2.65,
+   "file": "e4fb42ef6a84.ogg",
+   "voice": "narrator"
+  },
+  "narrator|Six!": {
+   "dur": 1.17,
+   "file": "71cd87b8a082.ogg",
+   "voice": "narrator"
+  },
+  "narrator|Solve a mystery to earn your first sticker!": {
+   "dur": 3.42,
+   "file": "6834ed80eb14.ogg",
+   "voice": "narrator"
+  },
+  "narrator|Super sleuthing!": {
+   "dur": 1.68,
+   "file": "b8f0157b2b2e.ogg",
+   "voice": "narrator"
+  },
+  "narrator|Ten!": {
+   "dur": 1.1,
+   "file": "5a02863536c6.ogg",
+   "voice": "narrator"
+  },
+  "narrator|There's one!": {
+   "dur": 1.32,
+   "file": "3fd7b8324192.ogg",
+   "voice": "narrator"
+  },
+  "narrator|Three!": {
+   "dur": 0.96,
+   "file": "4a886c98ac63.ogg",
+   "voice": "narrator"
+  },
+  "narrator|Two!": {
+   "dur": 0.91,
+   "file": "f82453ecb359.ogg",
+   "voice": "narrator"
+  },
+  "narrator|Which mystery should we solve today?": {
+   "dur": 2.57,
+   "file": "0f5931b3875a.ogg",
+   "voice": "narrator"
+  },
+  "narrator|Wow! Amazing!": {
+   "dur": 2.24,
+   "file": "c6db0d020fbd.ogg",
+   "voice": "narrator"
+  },
+  "narrator|Yay! That's right!": {
+   "dur": 2.33,
+   "file": "19f05bce794f.ogg",
+   "voice": "narrator"
+  },
+  "narrator|You did it!": {
+   "dur": 1.14,
+   "file": "1897ae8d0d93.ogg",
+   "voice": "narrator"
+  },
+  "narrator|You found one!": {
+   "dur": 1.54,
+   "file": "e25a900cbff8.ogg",
+   "voice": "narrator"
+  }
+ }
+}

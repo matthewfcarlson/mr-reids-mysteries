@@ -1,0 +1,50 @@
+{
+  "_doc": "Voices for spoken lines. 'models' are Piper TTS voices (downloaded automatically by tools/build.py). Each named voice = model + speed (length: >1 is slower) + pitch shift (1.0 = natural). 'characters' maps an art name to a voice; episodes can override per actor id with a top-level \"voices\": {\"actorId\": \"voiceName\"}.",
+  "models": {
+    "amy": "en/en_US/amy/medium/en_US-amy-medium",
+    "lessac": "en/en_US/lessac/medium/en_US-lessac-medium",
+    "ryan": "en/en_US/ryan/medium/en_US-ryan-medium",
+    "kristin": "en/en_US/kristin/medium/en_US-kristin-medium",
+    "hfc_female": "en/en_US/hfc_female/medium/en_US-hfc_female-medium"
+  },
+  "voices": {
+    "narrator": { "model": "amy", "length": 1.12, "pitch": 1.0 },
+    "kid":      { "model": "lessac", "length": 1.05, "pitch": 1.16 },
+    "puppy":    { "model": "kristin", "length": 1.0, "pitch": 1.22 },
+    "squeaky":  { "model": "hfc_female", "length": 1.0, "pitch": 1.3 },
+    "sweet":    { "model": "kristin", "length": 1.08, "pitch": 1.08 },
+    "bright":   { "model": "hfc_female", "length": 1.05, "pitch": 1.1 },
+    "warm":     { "model": "lessac", "length": 1.12, "pitch": 1.0 },
+    "big":      { "model": "ryan", "length": 1.15, "pitch": 0.88 },
+    "gentle":   { "model": "ryan", "length": 1.15, "pitch": 1.0 },
+    "granny":   { "model": "amy", "length": 1.2, "pitch": 0.92 },
+    "robot":    { "model": "ryan", "length": 1.1, "pitch": 1.12 }
+  },
+  "characters": {
+    "reid": "kid",
+    "pip": "puppy",
+    "cat": "sweet",
+    "bunny": "squeaky",
+    "duck": "squeaky",
+    "bear": "big",
+    "mouse": "squeaky",
+    "owl": "gentle",
+    "frog": "bright",
+    "pig": "bright",
+    "chick": "squeaky",
+    "fox": "warm",
+    "elephant": "big",
+    "penguin": "bright",
+    "cow": "warm",
+    "lion": "big",
+    "turtle": "gentle",
+    "sheep": "sweet",
+    "monkey": "bright",
+    "dino": "warm",
+    "robot": "robot",
+    "grandma": "granny",
+    "baker": "warm",
+    "ghost": "sweet"
+  },
+  "default": "narrator"
+}

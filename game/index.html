@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Mr. Reid's Mysteries</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="stage">
+  <div id="bg"></div>
+  <div id="props" class="layer"></div>
+  <div id="actors" class="layer"></div>
+  <div id="fx" class="layer"></div>
+  <div id="hud" class="layer">
+    <div id="tray" class="hidden"></div>
+    <button id="pauseBtn" class="hudBtn hidden" aria-label="Pause"><svg viewBox="0 0 40 40"><rect x="10" y="8" width="7" height="24" rx="3" fill="currentColor"/><rect x="23" y="8" width="7" height="24" rx="3" fill="currentColor"/></svg></button>
+    <button id="replayBtn" class="hudBtn hidden" aria-label="Hear it again"><svg viewBox="0 0 40 40"><path d="M6 15h7l9-7v24l-9-7H6z" fill="currentColor"/><path d="M27 13q5 7 0 14M31 9q9 11 0 22" stroke="currentColor" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg></button>
+    <div id="caption" class="hidden">
+      <div id="capFace"></div>
+      <div id="capText"></div>
+      <button id="capReplay" class="hudBtn" aria-label="Hear it again"><svg viewBox="0 0 40 40"><path d="M6 15h7l9-7v24l-9-7H6z" fill="currentColor"/><path d="M27 13q5 7 0 14M31 9q9 11 0 22" stroke="currentColor" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg></button>
+    </div>
+    <div id="nextHint" class="hidden"></div>
+  </div>
+  <div id="overlay" class="layer"></div>
+  <div id="screen" class="layer"></div>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

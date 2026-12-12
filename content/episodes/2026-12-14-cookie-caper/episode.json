@@ -1,0 +1,1284 @@
+{
+  "id": "2026-12-14-cookie-caper",
+  "title": "The Case of the Missing Cookies",
+  "week": "2026-12-14",
+  "cover": {
+    "scene": "kitchen",
+    "characters": [
+      "reid",
+      "pip"
+    ],
+    "item": "cookie"
+  },
+  "sticker": {
+    "art": "cookie",
+    "name": "Cookie Detective"
+  },
+  "chapters": [
+    {
+      "id": "c1",
+      "label": "Mystery 1",
+      "title": "Where Did the Cookies Go?",
+      "icon": "cookie",
+      "music": "happy",
+      "steps": [
+        {
+          "type": "scene",
+          "scene": "kitchen",
+          "actors": [
+            {
+              "id": "reid",
+              "art": "reid",
+              "x": 20,
+              "y": 90,
+              "size": 40
+            },
+            {
+              "id": "pip",
+              "art": "pip",
+              "x": 34,
+              "y": 92,
+              "size": 26
+            },
+            {
+              "id": "grandma",
+              "art": "grandma",
+              "x": 72,
+              "y": 90,
+              "size": 40,
+              "flip": true
+            }
+          ],
+          "props": [
+            {
+              "id": "table",
+              "art": "table",
+              "x": 52,
+              "y": 92,
+              "size": 26
+            },
+            {
+              "id": "plate",
+              "art": "bowl",
+              "x": 52,
+              "y": 79,
+              "size": 9
+            }
+          ]
+        },
+        {
+          "type": "say",
+          "who": "reid",
+          "text": "Hi! I'm Mister Reid, and this is my puppy, Pip!",
+          "anim": "hop"
+        },
+        {
+          "type": "say",
+          "who": "pip",
+          "text": "Woof woof! Hello, friend!",
+          "anim": "hop",
+          "sfx": "woof"
+        },
+        {
+          "type": "say",
+          "who": "reid",
+          "text": "We are detectives. We solve mysteries!"
+        },
+        {
+          "type": "say",
+          "who": "grandma",
+          "text": "Oh dear, oh dear! Mister Reid, I need your help!",
+          "emote": "sad"
+        },
+        {
+          "type": "say",
+          "who": "grandma",
+          "text": "I baked yummy cookies, and now they are gone!"
+        },
+        {
+          "type": "emote",
+          "who": "reid",
+          "emote": "surprised"
+        },
+        {
+          "type": "say",
+          "who": "reid",
+          "text": "Gone? Oh no! This is a mystery!",
+          "sfx": "mystery"
+        },
+        {
+          "type": "emote",
+          "who": "reid",
+          "emote": "thinking"
+        },
+        {
+          "type": "say",
+          "who": "reid",
+          "text": "Let's look for clues. Clues help us solve mysteries!"
+        },
+        {
+          "type": "find",
+          "who": "reid",
+          "prompt": "Can you find three cookie crumbs?",
+          "targets": [
+            {
+              "art": "crumb",
+              "x": 46,
+              "y": 72,
+              "size": 10
+            },
+            {
+              "art": "crumb",
+              "x": 63,
+              "y": 95,
+              "size": 10
+            },
+            {
+              "art": "crumb",
+              "x": 88,
+              "y": 80,
+              "size": 10
+            }
+          ],
+          "decoys": [
+            {
+              "art": "spoon",
+              "x": 10,
+              "y": 62,
+              "size": 10,
+              "says": "That's a spoon! Not a crumb."
+            },
+            {
+              "art": "cup",
+              "x": 60,
+              "y": 69,
+              "size": 9,
+              "says": "That's a cup! Keep looking."
+            }
+          ],
+          "success": "Crumbs! Someone ate the cookies here!"
+        },
+        {
+          "type": "emote",
+          "who": "reid",
+          "emote": "happy"
+        },
+        {
+          "type": "say",
+          "who": "pip",
+          "text": "Sniff sniff! I smell something!",
+          "anim": "hop"
+        },
+        {
+          "type": "say",
+          "who": "reid",
+          "text": "Look! Teeny tiny footprints on the floor!"
+        },
+        {
+          "type": "path",
+          "who": "reid",
+          "prompt": "Let's follow the footprints! Press each one.",
+          "art": "pawprint",
+          "color": "#9a8c98",
+          "size": 6,
+          "follower": "pip",
+          "points": [
+            [
+              40,
+              86
+            ],
+            [
+              47,
+              82
+            ],
+            [
+              54,
+              86
+            ],
+            [
+              61,
+              82
+            ],
+            [
+              68,
+              86
+            ],
+            [
+              75,
+              82
+            ],
+            [
+              82,
+              86
+            ],
+            [
+              90,
+              82
+            ]
+          ],
+          "success": "The footprints go out the door!"
+        },
+        {
+          "type": "choose",
+          "who": "reid",
+          "prompt": "Who left these teeny tiny footprints? Was it the big elephant, or the little mouse?",
+          "show": [
+            {
+              "art": "pawprint",
+              "color": "#9a8c98"
+            }
+          ],
+          "options": [
+            {
+              "art": "elephant",
+              "says": "An elephant has great big feet! These prints are tiny."
+            },
+            {
+              "art": "mouse",
+              "correct": true
+            }
+          ],
+          "hint": "Who is little, with little feet?",
+          "success": "Yes! Tiny feet means a tiny friend. Maybe a mouse!"
+        },
+        {
+          "type": "say",
+          "who": "grandma",
+          "text": "A mouse? In my kitchen? Oh my!",
+          "emote": "surprised"
+        },
+        {
+          "type": "say",
+          "who": "reid",
+          "text": "Don't worry, Grandma. We'll find those cookies!"
+        },
+        {
+          "type": "celebrate",
+          "text": "Hooray! You found the first clues!"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "label": "Mystery 2",
+      "title": "Who Saw the Cookie Thief?",
+      "icon": "magnifier",
+      "music": "mystery",
+      "steps": [
+        {
+          "type": "scene",
+          "scene": "garden",
+          "actors": [
+            {
+              "id": "reid",
+              "art": "reid",
+              "x": 16,
+              "y": 90,
+              "size": 40
+            },
+            {
+              "id": "pip",
+              "art": "pip",
+              "x": 29,
+              "y": 92,
+              "size": 26
+            },
+            {
+              "id": "cat",
+              "art": "cat",
+              "x": 70,
+              "y": 88,
+              "size": 30,
+              "flip": true,
+              "emote": "thinking"
+            }
+          ]
+        },
+        {
+          "type": "say",
+          "who": "reid",
+          "text": "The footprints led us to the garden. Look, there's Kitty!"
+        },
+        {
+          "type": "say",
+          "who": "reid",
+          "text": "Kitty is taking a nap. Let's wake her up!"
+        },
+        {
+          "type": "tap",
+          "target": "cat",
+          "who": "reid",
+          "times": 3,
+          "tapSfx": "pop",
+          "anim": "wiggle",
+          "prompt": "Press Kitty three times to wake her up!",
+          "success": "She's waking up!"
+        },
+        {
+          "type": "emote",
+          "who": "cat",
+          "emote": "surprised"
+        },
+        {
+          "type": "say",
+          "who": "cat",
+          "text": "Meow! Oh, hello Mister Reid!",
+          "sfx": "meow"
+        },
+        {
+          "type": "say",
+          "who": "reid",
+          "text": "Kitty, did you take Grandma's cookies?"
+        },
+        {
+          "type": "emote",
+          "who": "cat",
+          "emote": "happy"
+        },
+        {
+          "type": "say",
+          "who": "cat",
+          "text": "Not me! I only like fish. But I saw someone carrying cookies!"
+        },
+        {
+          "type": "say",
+          "who": "cat",
+          "text": "Help me count my fish, and I will tell you more."
+        },
+        {
+          "type": "count",
+          "who": "cat",
+          "art": "fish",
+          "n": 4,
+          "size": 14,
+          "prompt": "Let's count Kitty's fish! Press each fish.",
+          "success": "Four fish! Thank you!"
+        },
+        {
+          "type": "say",
+          "who": "cat",
+          "text": "The cookie carrier hopped past Bunny. Ask Bunny!"
+        },
+        {
+          "type": "remove",
+          "id": "cat"
+        },
+        {
+          "type": "add",
+          "actor": {
+            "id": "bunny",
+            "art": "bunny",
+            "x": 72,
+            "y": 90,
+            "size": 32,
+            "flip": true
+          }
+        },
+        {
+          "type": "say",
+          "who": "bunny",
+          "text": "Hi hi! I'm Bunny! Hop hop hop!",
+          "anim": "hop"
+        },
+        {
+          "type": "say",
+          "who": "bunny",
+          "text": "Oh no, I dropped my strawberries! Can you help me find them?",
+          "emote": "sad"
+        },
+        {
+          "type": "find",
+          "who": "bunny",
+          "prompt": "Find Bunny's three strawberries!",
+          "targets": [
+            {
+              "art": "strawberry",
+              "x": 42,
+              "y": 70,
+              "size": 11,
+              "rotate": -20
+            },
+            {
+              "art": "strawberry",
+              "x": 58,
+              "y": 94,
+              "size": 11,
+              "rotate": 15
+            },
+            {
+              "art": "strawberry",
+              "x": 90,
+              "y": 66,
+              "size": 11
+            }
+          ],
+          "decoys": [
+            {
+              "art": "flower",
+              "x": 8,
+              "y": 66,
+              "size": 12,
+              "says": "What a pretty flower! But it's not a strawberry."
+            },
+            {
+              "art": "leaf",
+              "x": 50,
+              "y": 60,
+              "size": 9,
+              "says": "That's a leaf!"
+            }
+          ],
+          "success": "You found all my strawberries! Thank you!"
+        },
+        {
+          "type": "emote",
+          "who": "bunny",
+          "emote": "happy"
+        },
+        {
+          "type": "say",
+          "who": "bunny",
+          "text": "I saw a little gray friend with a long, skinny tail!"
+        },
+        {
+          "type": "say",
+          "who": "bunny",
+          "text": "And they were carrying a party hat!"
+        },
+        {
+          "type": "emote",
+          "who": "reid",
+          "emote": "thinking"
+        },
+        {
+          "type": "say",
+          "who": "reid",
+          "text": "Little, gray, with a long skinny tail. Hmm. Who could it be?"
+        },
+        {
+          "type": "choose",
+          "who": "reid",
+          "prompt": "Who is little and gray, with a long skinny tail?",
+          "options": [
+            {
+              "art": "mouse",
+              "correct": true
+            },
+            {
+              "art": "pig",
+              "says": "Piggy is pink, with a curly tail!"
+            },
+            {
+              "art": "duck",
+              "says": "Duck is yellow, and has feathers!"
+            }
+          ],
+          "hint": "Look for the little gray one!",
+          "success": "A mouse! Our clues all say mouse!"
+        },
+        {
+          "type": "emote",
+          "who": "reid",
+          "emote": "happy"
+        },
+        {
+          "type": "say",
+          "who": "reid",
+          "text": "But why did Mouse need a party hat?"
+        },
+        {
+          "type": "say",
+          "who": "pip",
+          "text": "Woof! Maybe it's a party!",
+          "anim": "hop",
+          "sfx": "woof"
+        },
+        {
+          "type": "celebrate",
+          "text": "Great sleuthing, detectives!"
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "label": "Mystery 3",
+      "title": "The Trail in the Park",
+      "icon": "pawprint",
+      "music": "mystery",
+      "steps": [
+        {
+          "type": "scene",
+          "scene": "park",
+          "actors": [
+            {
+              "id": "reid",
+              "art": "reid",
+              "x": 16,
+              "y": 90,
+              "size": 40
+            },
+            {
+              "id": "pip",
+              "art": "pip",
+              "x": 29,
+              "y": 92,
+              "size": 26
+            },
+            {
+              "id": "duck",
+              "art": "duck",
+              "x": 74,
+              "y": 90,
+              "size": 26,
+              "flip": true
+            }
+          ]
+        },
+        {
+          "type": "say",
+          "who": "reid",
+          "text": "The tiny footprints lead to the park!"
+        },
+        {
+          "type": "say",
+          "who": "duck",
+          "text": "Quack quack! Hello, detectives!",
+          "anim": "hop",
+          "sfx": "quack"
+        },
+        {
+          "type": "say",
+          "who": "reid",
+          "text": "Hi Duck! Did a little mouse come this way?"
+        },
+        {
+          "type": "say",
+          "who": "duck",
+          "text": "Yes! A mouse ran past, very fast! Look, there's a shadow by the slide."
+        },
+        {
+          "type": "choose",
+          "who": "duck",
+          "prompt": "Whose shadow is this? Pick the one that matches!",
+          "show": [
+            {
+              "art": "mouse",
+              "silhouette": true
+            }
+          ],
+          "options": [
+            {
+              "art": "mouse",
+              "correct": true
+            },
+            {
+              "art": "bear",
+              "says": "Bear is much too big! Look at the ears and the tail."
+            },
+            {
+              "art": "penguin",
+              "says": "Penguin doesn't have big round ears!"
+            }
+          ],
+          "hint": "Look for big round ears and a skinny tail!",
+          "success": "It's Mouse's shadow! Mouse was here!"
+        },
+        {
+          "type": "say",
+          "who": "duck",
+          "text": "Mouse dropped some things when running. Oopsie!"
+        },
+        {
+          "type": "find",
+          "who": "duck",
+          "prompt": "Can you find four balloons Mouse dropped?",
+          "targets": [
+            {
+              "art": "balloon",
+              "x": 12,
+              "y": 56,
+              "size": 12,
+              "color": "#ff6b8b"
+            },
+            {
+              "art": "balloon",
+              "x": 46,
+              "y": 66,
+              "size": 12,
+              "color": "#ffd23f"
+            },
+            {
+              "art": "balloon",
+              "x": 62,
+              "y": 92,
+              "size": 12,
+              "color": "#58a6ff"
+            },
+            {
+              "art": "balloon",
+              "x": 90,
+              "y": 62,
+              "size": 12,
+              "color": "#b388ff"
+            }
+          ],
+          "decoys": [
+            {
+              "art": "ball",
+              "x": 36,
+              "y": 94,
+              "size": 9,
+              "color": "#ff9f43",
+              "says": "That's a ball! Bounce bounce!"
+            },
+            {
+              "art": "kite",
+              "x": 78,
+              "y": 40,
+              "size": 12,
+              "says": "Wheee! That's a kite!"
+            }
+          ],
+          "success": "Four balloons! Mouse is planning a party, for sure!"
+        },
+        {
+          "type": "remove",
+          "id": "duck"
+        },
+        {
+          "type": "add",
+          "actor": {
+            "id": "owl",
+            "art": "owl",
+            "x": 76,
+            "y": 88,
+            "size": 30,
+            "flip": true
+          }
+        },
+        {
+          "type": "say",
+          "who": "owl",
+          "text": "Hoo hoo! Hello there. I am Owl."
+        },
+        {
+          "type": "say",
+          "who": "owl",
+          "text": "I saw Mouse too. But first, a puzzle!",
+          "emote": "thinking"
+        },
+        {
+          "type": "choose",
+          "who": "owl",
+          "prompt": "Which one is a star?",
+          "options": [
+            {
+              "art": "shape-star",
+              "color": "#ffd23f",
+              "correct": true
+            },
+            {
+              "art": "circle",
+              "color": "#58a6ff",
+              "says": "That's a circle! Round and round."
+            },
+            {
+              "art": "square",
+              "color": "#4dd4ac",
+              "says": "That's a square! Four sides."
+            }
+          ],
+          "success": "Hoo hoo! A star! You are very clever."
+        },
+        {
+          "type": "choose",
+          "who": "owl",
+          "prompt": "Now, which one is a heart?",
+          "options": [
+            {
+              "art": "triangle",
+              "color": "#ff9f43",
+              "says": "That's a triangle! Three pointy corners."
+            },
+            {
+              "art": "shape-heart",
+              "color": "#ff6b8b",
+              "correct": true
+            },
+            {
+              "art": "oval",
+              "color": "#b388ff",
+              "says": "That's an oval, like an egg!"
+            }
+          ],
+          "success": "A heart! I love it!"
+        },
+        {
+          "type": "emote",
+          "who": "owl",
+          "emote": "happy"
+        },
+        {
+          "type": "say",
+          "who": "owl",
+          "text": "Mouse ran home. Follow the footprints across the grass!"
+        },
+        {
+          "type": "path",
+          "who": "reid",
+          "prompt": "Let's follow the footprints!",
+          "art": "pawprint",
+          "color": "#9a8c98",
+          "size": 6,
+          "follower": "pip",
+          "points": [
+            [
+              38,
+              94
+            ],
+            [
+              44,
+              89
+            ],
+            [
+              50,
+              94
+            ],
+            [
+              56,
+              89
+            ],
+            [
+              62,
+              94
+            ],
+            [
+              68,
+              89
+            ],
+            [
+              74,
+              94
+            ],
+            [
+              80,
+              89
+            ],
+            [
+              86,
+              94
+            ]
+          ],
+          "success": "The footprints go back to Grandma's house!"
+        },
+        {
+          "type": "say",
+          "who": "pip",
+          "text": "Woof! Back to the house? Silly mouse!",
+          "anim": "hop",
+          "sfx": "woof"
+        },
+        {
+          "type": "celebrate",
+          "text": "We're getting close, detectives!"
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "label": "Mystery 4",
+      "title": "The Secret Party",
+      "icon": "present",
+      "music": "happy",
+      "steps": [
+        {
+          "type": "scene",
+          "scene": "livingroom",
+          "actors": [
+            {
+              "id": "reid",
+              "art": "reid",
+              "x": 16,
+              "y": 90,
+              "size": 40
+            },
+            {
+              "id": "pip",
+              "art": "pip",
+              "x": 29,
+              "y": 92,
+              "size": 26
+            }
+          ],
+          "props": [
+            {
+              "id": "door",
+              "art": "door",
+              "x": 74,
+              "y": 88,
+              "size": 22,
+              "color": "#ff9f43"
+            }
+          ]
+        },
+        {
+          "type": "say",
+          "who": "reid",
+          "text": "Look! A tiny little door in the wall!"
+        },
+        {
+          "type": "say",
+          "who": "pip",
+          "text": "I hear music behind it!",
+          "anim": "hop"
+        },
+        {
+          "type": "path",
+          "who": "reid",
+          "prompt": "Follow the footprints to the tiny door!",
+          "art": "pawprint",
+          "color": "#9a8c98",
+          "size": 6,
+          "follower": "pip",
+          "points": [
+            [
+              36,
+              88
+            ],
+            [
+              42,
+              84
+            ],
+            [
+              48,
+              88
+            ],
+            [
+              54,
+              84
+            ],
+            [
+              60,
+              88
+            ],
+            [
+              66,
+              84
+            ]
+          ],
+          "success": "We made it to the tiny door!"
+        },
+        {
+          "type": "tap",
+          "target": "door",
+          "who": "reid",
+          "times": 2,
+          "tapSfx": "knock",
+          "anim": "wiggle",
+          "prompt": "Let's knock on the door! Knock knock!",
+          "success": "Knock knock! Who's there?"
+        },
+        {
+          "type": "add",
+          "actor": {
+            "id": "mouse",
+            "art": "mouse",
+            "x": 74,
+            "y": 90,
+            "size": 24,
+            "flip": true,
+            "emote": "surprised"
+          }
+        },
+        {
+          "type": "say",
+          "who": "mouse",
+          "text": "Squeak! Oh! Hello!",
+          "anim": "hop"
+        },
+        {
+          "type": "say",
+          "who": "reid",
+          "text": "Mouse, did you take Grandma's cookies?"
+        },
+        {
+          "type": "emote",
+          "who": "mouse",
+          "emote": "sad"
+        },
+        {
+          "type": "say",
+          "who": "mouse",
+          "text": "Yes. I'm sorry. Today is my birthday, and I wanted cookies for my party."
+        },
+        {
+          "type": "say",
+          "who": "mouse",
+          "text": "But I forgot to ask. Oh no!"
+        },
+        {
+          "type": "say",
+          "who": "reid",
+          "text": "It's okay, Mouse. Next time, just ask! Grandma loves to share."
+        },
+        {
+          "type": "emote",
+          "who": "mouse",
+          "emote": "happy"
+        },
+        {
+          "type": "say",
+          "who": "mouse",
+          "text": "Will you help me get my party ready?"
+        },
+        {
+          "type": "say",
+          "who": "reid",
+          "text": "Yes! Detectives love parties!",
+          "anim": "hop"
+        },
+        {
+          "type": "find",
+          "who": "mouse",
+          "prompt": "Find three party hats!",
+          "targets": [
+            {
+              "art": "hat",
+              "x": 40,
+              "y": 62,
+              "size": 10,
+              "color": "#ff6b8b"
+            },
+            {
+              "art": "hat",
+              "x": 56,
+              "y": 93,
+              "size": 10,
+              "color": "#58a6ff"
+            },
+            {
+              "art": "hat",
+              "x": 92,
+              "y": 72,
+              "size": 10,
+              "color": "#4dd4ac"
+            }
+          ],
+          "decoys": [
+            {
+              "art": "sock",
+              "x": 8,
+              "y": 64,
+              "size": 10,
+              "says": "A sock! That's a silly party hat!"
+            },
+            {
+              "art": "book",
+              "x": 50,
+              "y": 50,
+              "size": 9,
+              "says": "That's a book!"
+            }
+          ],
+          "success": "Party hats for everyone!"
+        },
+        {
+          "type": "choose",
+          "who": "mouse",
+          "prompt": "Which balloon is red? My favorite color is red!",
+          "options": [
+            {
+              "art": "balloon",
+              "color": "#ff4d4d",
+              "correct": true
+            },
+            {
+              "art": "balloon",
+              "color": "#3fa9f5",
+              "says": "That one is blue!"
+            },
+            {
+              "art": "balloon",
+              "color": "#ffd23f",
+              "says": "That one is yellow!"
+            }
+          ],
+          "success": "Red! My favorite! Thank you!"
+        },
+        {
+          "type": "choose",
+          "who": "mouse",
+          "prompt": "What comes next? Cookie, cupcake, cookie, cupcake...",
+          "show": [
+            {
+              "art": "cookie"
+            },
+            {
+              "art": "cupcake"
+            },
+            {
+              "art": "cookie"
+            },
+            {
+              "art": "cupcake"
+            },
+            "?"
+          ],
+          "options": [
+            {
+              "art": "cookie",
+              "correct": true
+            },
+            {
+              "art": "cupcake",
+              "says": "Hmm, we just had a cupcake. What comes after a cupcake?"
+            }
+          ],
+          "hint": "Cookie, cupcake, cookie, cupcake, and then...",
+          "success": "A cookie! You found the pattern!"
+        },
+        {
+          "type": "say",
+          "who": "reid",
+          "text": "Let's bring Grandma to the party!"
+        },
+        {
+          "type": "add",
+          "actor": {
+            "id": "grandma",
+            "art": "grandma",
+            "x": 50,
+            "y": 90,
+            "size": 40
+          }
+        },
+        {
+          "type": "say",
+          "who": "grandma",
+          "text": "A birthday party! And I brought more cookies for everyone!",
+          "anim": "hop"
+        },
+        {
+          "type": "count",
+          "who": "grandma",
+          "art": "cookie",
+          "n": 5,
+          "size": 13,
+          "positions": [
+            [
+              30,
+              50
+            ],
+            [
+              40,
+              46
+            ],
+            [
+              50,
+              50
+            ],
+            [
+              60,
+              46
+            ],
+            [
+              70,
+              50
+            ]
+          ],
+          "prompt": "How many cookies did Grandma bring? Let's count them!",
+          "success": "Five cookies! Enough to share!"
+        },
+        {
+          "type": "reveal",
+          "art": "cake",
+          "who": "mouse",
+          "text": "And a birthday cake! This is the best party ever!"
+        },
+        {
+          "type": "say",
+          "who": "reid",
+          "text": "Mystery solved! Happy birthday, Mouse!",
+          "anim": "hop"
+        },
+        {
+          "type": "say",
+          "who": "pip",
+          "text": "Woof woof! Happy birthday!",
+          "anim": "hop",
+          "sfx": "woof"
+        },
+        {
+          "type": "celebrate",
+          "text": "Mystery solved! Happy birthday, Mouse!",
+          "music": "party"
+        }
+      ]
+    },
+    {
+      "id": "c5",
+      "label": "Bonus",
+      "title": "Sleepy Time for Pip",
+      "icon": "moon",
+      "music": "calm",
+      "steps": [
+        {
+          "type": "scene",
+          "scene": "bedroom",
+          "time": "night",
+          "actors": [
+            {
+              "id": "reid",
+              "art": "reid",
+              "x": 22,
+              "y": 90,
+              "size": 40
+            },
+            {
+              "id": "pip",
+              "art": "pip",
+              "x": 40,
+              "y": 92,
+              "size": 26
+            }
+          ],
+          "props": [
+            {
+              "id": "lamp",
+              "art": "lamp",
+              "x": 80,
+              "y": 88,
+              "size": 26
+            }
+          ]
+        },
+        {
+          "type": "say",
+          "who": "reid",
+          "text": "What a busy day! Now it's time for bed."
+        },
+        {
+          "type": "say",
+          "who": "pip",
+          "text": "Yawn! I'm sleepy. But I can't find my chew bone!",
+          "emote": "sad"
+        },
+        {
+          "type": "find",
+          "who": "pip",
+          "prompt": "Can you find Pip's chew bone?",
+          "targets": [
+            {
+              "art": "bone",
+              "x": 62,
+              "y": 80,
+              "size": 12,
+              "rotate": -15
+            }
+          ],
+          "decoys": [
+            {
+              "art": "pillow",
+              "x": 10,
+              "y": 70,
+              "size": 11,
+              "says": "That's a fluffy pillow!"
+            },
+            {
+              "art": "book",
+              "x": 50,
+              "y": 96,
+              "size": 9,
+              "says": "That's a bedtime book!"
+            }
+          ],
+          "success": "My bone! Thank you! Chomp chomp!"
+        },
+        {
+          "type": "emote",
+          "who": "pip",
+          "emote": "happy"
+        },
+        {
+          "type": "say",
+          "who": "reid",
+          "text": "Look at the window. So many twinkly stars!"
+        },
+        {
+          "type": "count",
+          "who": "reid",
+          "art": "star",
+          "color": "#ffd23f",
+          "n": 3,
+          "size": 11,
+          "positions": [
+            [
+              35,
+              32
+            ],
+            [
+              50,
+              24
+            ],
+            [
+              65,
+              32
+            ]
+          ],
+          "prompt": "Let's count the stars!",
+          "success": "Three twinkly stars!"
+        },
+        {
+          "type": "choose",
+          "who": "pip",
+          "prompt": "Which blanket should I use? The big one, or the tiny one?",
+          "options": [
+            {
+              "art": "blanket",
+              "color": "#58a6ff",
+              "label": "Big",
+              "correct": true
+            },
+            {
+              "art": "sock",
+              "color": "#ff6b8b",
+              "label": "Tiny",
+              "says": "That's a sock! Much too tiny for a blanket. Hee hee!"
+            }
+          ],
+          "success": "The big cozy blanket! Ahh, so warm."
+        },
+        {
+          "type": "say",
+          "who": "reid",
+          "text": "Now let's turn off the lamp."
+        },
+        {
+          "type": "tap",
+          "target": "lamp",
+          "who": "reid",
+          "times": 1,
+          "tapSfx": "tick",
+          "prompt": "Press the lamp to turn it off. Click!",
+          "success": "Good night, lamp!"
+        },
+        {
+          "type": "say",
+          "who": "pip",
+          "text": "Good night, Mister Reid. Good night, detective!",
+          "emote": "happy"
+        },
+        {
+          "type": "say",
+          "who": "reid",
+          "text": "Good night, Pip. See you next time, for a brand new mystery!"
+        },
+        {
+          "type": "celebrate",
+          "text": "The end! Sweet dreams, detectives!",
+          "confetti": 40
+        }
+      ]
+    }
+  ]
+}

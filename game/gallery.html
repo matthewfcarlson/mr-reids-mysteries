@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Art Gallery</title>
+<style>
+  body { font-family: system-ui, sans-serif; background: #fff8ec; margin: 16px; color: #4a3428; }
+  h2 { margin: 24px 0 8px; }
+  .grid { display: flex; flex-wrap: wrap; gap: 10px; }
+  .cell { width: 150px; background: #fff; border-radius: 14px; padding: 8px; text-align: center; box-shadow: 0 2px 6px #0002; }
+  .cell svg { width: 130px; height: 130px; display: block; margin: auto; }
+  .cell small { display: block; font-size: 12px; }
+  .scene { width: 480px; }
+  .scene svg { width: 464px; height: 261px; }
+  .silhouette * { fill: #4a3a5a !important; stroke: #4a3a5a !important; }
+</style>
+</head>
+<body>
+<h1>Mr. Reid's Mysteries: Art Gallery</h1>
+<p>?only=characters|objects|scenes &nbsp; ?emote=happy|surprised|thinking|sad &nbsp; ?color=%23ff0000</p>
+<div id="out"></div>
+<script type="module">
+  import { characters, objects, scenes, artSvg, sceneSvg } from './js/art/index.js';
+  const q = new URLSearchParams(location.search);
+  const only = q.get('only');
+  const opts = {};
+  if (q.get('emote')) opts.emote = q.get('emote');
+  if (q.get('color')) opts.color = q.get('color');
+  const out = document.getElementById('out');
+  const section = (title, names, render, cls = '') => {
+    if (only && only !== title) return;
+    let html = `<h2>${title} (${names.length})</h2><div class="grid">`;
+    for (const n of names) html += `<div class="cell ${cls}">${render(n)}<small>${n}</small></div>`;
+    out.insertAdjacentHTML('beforeend', html + '</div>');
+  };
+  section('characters', Object.keys(characters), n => artSvg(n, opts));
+  if (!only || only === 'characters') {
+    for (const emote of ['surprised', 'thinking', 'sad']) {
+      if (opts.emote) break;
+      section('characters', Object.keys(characters), n => artSvg(n, { emote }) );
+      out.lastElementChild.previousElementSibling.textContent = 'characters: ' + emote;
+    }
+  }
+  section('objects', Object.keys(objects), n => artSvg(n, opts));
+  if (!only || only === 'objects') {
+    section('objects', Object.keys(objects), n => artSvg(n, { silhouette: true }));
+    out.lastElementChild.previousElementSibling.textContent = 'objects: silhouettes';
+  }
+  section('scenes', Object.keys(scenes), n => sceneSvg(n), 'scene');
+  document.title = 'GALLERY READY';
+</script>
+</body>
+</html>

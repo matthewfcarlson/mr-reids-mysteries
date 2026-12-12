@@ -1,0 +1,45 @@
+{
+ "version": 1,
+ "episodes": [
+  {
+   "id": "2026-12-14-cookie-caper",
+   "path": "episodes/2026-12-14-cookie-caper/",
+   "title": "The Case of the Missing Cookies",
+   "week": "2026-12-14",
+   "cover": {
+    "scene": "kitchen",
+    "characters": [
+     "reid",
+     "pip"
+    ],
+    "item": "cookie"
+   },
+   "sticker": {
+    "art": "cookie",
+    "name": "Cookie Detective"
+   },
+   "chapters": [
+    {
+     "id": "c1",
+     "title": "Where Did the Cookies Go?"
+    },
+    {
+     "id": "c2",
+     "title": "Who Saw the Cookie Thief?"
+    },
+    {
+     "id": "c3",
+     "title": "The Trail in the Park"
+    },
+    {
+     "id": "c4",
+     "title": "The Secret Party"
+    },
+    {
+     "id": "c5",
+     "title": "Sleepy Time for Pip"
+    }
+   ]
+  }
+ ]
+}
