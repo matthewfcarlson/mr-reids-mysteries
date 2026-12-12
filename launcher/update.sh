@@ -36,10 +36,17 @@ fi
 rm -rf "$BASE/releases/$SHA"
 mv "$TMP" "$BASE/releases/$SHA"
 ln -sfn "releases/$SHA" "$BASE/current.new" && mv -Tf "$BASE/current.new" "$BASE/current"
-# keep the launcher scripts themselves up to date
+# keep the launcher scripts themselves up to date: syntax-check, then replace atomically
+# (copy + mv, so a running launch.sh/update.sh keeps reading its old file safely)
 mkdir -p "$BASE/bin"
-cp -f "$BASE/current/launcher/"*.sh "$BASE/current/launcher/server.py" "$BASE/bin/" 2>/dev/null
-chmod +x "$BASE/bin/"*.sh
+for f in "$BASE/current/launcher/"*.sh "$BASE/current/launcher/server.py"; do
+  n=$(basename "$f")
+  case "$n" in
+    *.sh) bash -n "$f" || { log "skipping $n (syntax error)"; continue; } ;;
+    *.py) python3 -m py_compile "$f" 2>/dev/null || { log "skipping $n (syntax error)"; continue; } ;;
+  esac
+  cp -f "$f" "$BASE/bin/.$n.new" && chmod +x "$BASE/bin/.$n.new" && mv -f "$BASE/bin/.$n.new" "$BASE/bin/$n"
+done
 log "updated $CUR -> $SHA"
 # prune: keep the 3 newest releases (never the current one)
 ls -1dt "$BASE/releases/"*/ 2>/dev/null | tail -n +4 | while read -r d; do

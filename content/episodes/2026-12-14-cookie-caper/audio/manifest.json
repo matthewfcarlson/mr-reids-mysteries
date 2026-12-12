@@ -1,5 +1,10 @@
 {
  "lines": {
+  "bunny|A pink flower for you! So pretty!": {
+   "dur": 2.77,
+   "file": "324917891bd2.ogg",
+   "voice": "squeaky"
+  },
   "bunny|And they were carrying a party hat!": {
    "dur": 2.24,
    "file": "e3d34ec71d90.ogg",
@@ -25,6 +30,21 @@
    "file": "5c7c6c593482.ogg",
    "voice": "squeaky"
   },
+  "bunny|Thank you! Can I give you a flower?": {
+   "dur": 2.75,
+   "file": "725334e52e29.ogg",
+   "voice": "squeaky"
+  },
+  "bunny|That one is blue, like the sky!": {
+   "dur": 2.25,
+   "file": "81050708b94e.ogg",
+   "voice": "squeaky"
+  },
+  "bunny|That one is yellow, like the sun!": {
+   "dur": 2.29,
+   "file": "b46ee65f5967.ogg",
+   "voice": "squeaky"
+  },
   "bunny|That's a leaf!": {
    "dur": 1.34,
    "file": "ddb3f2f83803.ogg",
@@ -33,6 +53,11 @@
   "bunny|What a pretty flower! But it's not a strawberry.": {
    "dur": 3.5,
    "file": "c62f0b4970c9.ogg",
+   "voice": "squeaky"
+  },
+  "bunny|Which flower is pink?": {
+   "dur": 1.84,
+   "file": "da17b5248753.ogg",
    "voice": "squeaky"
   },
   "bunny|You found all my strawberries! Thank you!": {
@@ -75,6 +100,11 @@
    "file": "f019455105cd.ogg",
    "voice": "squeaky"
   },
+  "duck|Before you go, my babies want to say hi!": {
+   "dur": 2.97,
+   "file": "adae2823dd94.ogg",
+   "voice": "squeaky"
+  },
   "duck|Can you find four balloons Mouse dropped?": {
    "dur": 2.66,
    "file": "fbfb36af55ee.ogg",
@@ -88,6 +118,11 @@
   "duck|It's Mouse's shadow! Mouse was here!": {
    "dur": 3.07,
    "file": "438731a6dbc7.ogg",
+   "voice": "squeaky"
+  },
+  "duck|Let's count Duck's baby chicks!": {
+   "dur": 2.11,
+   "file": "42429b671584.ogg",
    "voice": "squeaky"
   },
   "duck|Look for big round ears and a skinny tail!": {
@@ -113,6 +148,11 @@
   "duck|That's a ball! Bounce bounce!": {
    "dur": 2.78,
    "file": "adfdbac1c40d.ogg",
+   "voice": "squeaky"
+  },
+  "duck|Three baby chicks! Peep peep peep!": {
+   "dur": 2.99,
+   "file": "8e45f13e36a4.ogg",
    "voice": "squeaky"
   },
   "duck|Wheee! That's a kite!": {
@@ -260,11 +300,6 @@
    "file": "0519c5624a2b.ogg",
    "voice": "narrator"
   },
-  "narrator|Mystery solved! Happy birthday, Mouse!": {
-   "dur": 3.96,
-   "file": "1e53108a55cd.ogg",
-   "voice": "narrator"
-  },
   "narrator|Sleepy Time for Pip": {
    "dur": 2.03,
    "file": "50132ed51e16.ogg",
@@ -303,6 +338,11 @@
   "narrator|Who Saw the Cookie Thief?": {
    "dur": 2.08,
    "file": "4ba1e24f7fdb.ogg",
+   "voice": "narrator"
+  },
+  "narrator|You solved the Case of the Missing Cookies! Great job, detectives!": {
+   "dur": 5.35,
+   "file": "860183bd7692.ogg",
    "voice": "narrator"
   },
   "owl|A heart! I love it!": {
@@ -435,14 +475,34 @@
    "file": "19e010adf8ac.ogg",
    "voice": "puppy"
   },
+  "reid|A crayon is for drawing!": {
+   "dur": 1.65,
+   "file": "e72f822e6e17.ogg",
+   "voice": "kid"
+  },
   "reid|A mouse! Our clues all say mouse!": {
    "dur": 2.52,
    "file": "e359397bc5bb.ogg",
    "voice": "kid"
   },
+  "reid|A spoon is for eating soup!": {
+   "dur": 1.56,
+   "file": "c99c43d6d9c0.ogg",
+   "voice": "kid"
+  },
+  "reid|A toothbrush! Brush brush brush!": {
+   "dur": 2.35,
+   "file": "54855c12056c.ogg",
+   "voice": "kid"
+  },
   "reid|An elephant has great big feet! These prints are tiny.": {
    "dur": 3.3,
    "file": "cdc8aa93fa3c.ogg",
+   "voice": "kid"
+  },
+  "reid|Before bed, we brush our teeth!": {
+   "dur": 2.23,
+   "file": "b4460e7edc4f.ogg",
    "voice": "kid"
   },
   "reid|But why did Mouse need a party hat?": {
@@ -525,9 +585,9 @@
    "file": "f48b29cc0420.ogg",
    "voice": "kid"
   },
-  "reid|Let's count the stars!": {
-   "dur": 1.43,
-   "file": "17e1ccc8e067.ogg",
+  "reid|Let's count the twinkly stars!": {
+   "dur": 1.84,
+   "file": "ab4bcba85f7f.ogg",
    "voice": "kid"
   },
   "reid|Let's follow the footprints!": {
@@ -555,11 +615,6 @@
    "file": "58fac3409926.ogg",
    "voice": "kid"
   },
-  "reid|Look at the window. So many twinkly stars!": {
-   "dur": 3.0,
-   "file": "74494133a58b.ogg",
-   "voice": "kid"
-  },
   "reid|Look for the little gray one!": {
    "dur": 1.64,
    "file": "abdadd696e40.ogg",
@@ -568,6 +623,11 @@
   "reid|Look! A tiny little door in the wall!": {
    "dur": 2.38,
    "file": "858b2abb9b59.ogg",
+   "voice": "kid"
+  },
+  "reid|Look! Pip has glow-in-the-dark stars on the wall!": {
+   "dur": 2.89,
+   "file": "e439d8fd4597.ogg",
    "voice": "kid"
   },
   "reid|Look! Teeny tiny footprints on the floor!": {
@@ -615,9 +675,19 @@
    "file": "4ea20785be3e.ogg",
    "voice": "kid"
   },
+  "reid|That's a red apple! Crunch crunch.": {
+   "dur": 2.22,
+   "file": "2eeb8e4b7c42.ogg",
+   "voice": "kid"
+  },
   "reid|That's a spoon! Not a crumb.": {
    "dur": 2.1,
    "file": "c125de8a6c97.ogg",
+   "voice": "kid"
+  },
+  "reid|That's a yellow banana!": {
+   "dur": 1.44,
+   "file": "75c46cb08f43.ogg",
    "voice": "kid"
   },
   "reid|The footprints go back to Grandma's house!": {
@@ -645,6 +715,11 @@
    "file": "10a1fd318812.ogg",
    "voice": "kid"
   },
+  "reid|Wait. What does a cookie look like?": {
+   "dur": 2.04,
+   "file": "83fecb605408.ogg",
+   "voice": "kid"
+  },
   "reid|We are detectives. We solve mysteries!": {
    "dur": 2.75,
    "file": "5623c14e8671.ogg",
@@ -660,6 +735,16 @@
    "file": "8785a5a558f9.ogg",
    "voice": "kid"
   },
+  "reid|What do we use to brush our teeth?": {
+   "dur": 2.1,
+   "file": "2389b1d55567.ogg",
+   "voice": "kid"
+  },
+  "reid|Which one is a cookie?": {
+   "dur": 1.24,
+   "file": "bcdb1cea8fea.ogg",
+   "voice": "kid"
+  },
   "reid|Who is little and gray, with a long skinny tail?": {
    "dur": 2.88,
    "file": "2800c25e388f.ogg",
@@ -673,6 +758,11 @@
   "reid|Who left these teeny tiny footprints? Was it the big elephant, or the little mouse?": {
    "dur": 4.63,
    "file": "73213f88e2f1.ogg",
+   "voice": "kid"
+  },
+  "reid|Yes! A round cookie with chocolate chips. Yum!": {
+   "dur": 3.63,
+   "file": "e6bca9a5a781.ogg",
    "voice": "kid"
   },
   "reid|Yes! Detectives love parties!": {

@@ -80,8 +80,9 @@ class Report:
         self.warnings.append(f'{where}: {msg}')
 
 
-def spoken_lines(ep):
-    """Yield (who, text) for every line the game will speak in an episode."""
+def spoken_lines(ep, always_only=False):
+    """Yield (who, text) for every line the game may speak in an episode.
+    always_only=True skips hints and wrong-answer reactions (for the play-time estimate)."""
     yield 'narrator', ep.get('title', '')
     if ep.get('sticker', {}).get('name'):
         yield 'narrator', ep['sticker']['name']
@@ -92,12 +93,12 @@ def spoken_lines(ep):
             t = st.get('type')
             if t == 'say':
                 yield who, st.get('text', '')
-            for k in ('prompt', 'success', 'hint'):
+            for k in (('prompt', 'success') if always_only else ('prompt', 'success', 'hint')):
                 if st.get(k) and t in ('choose', 'find', 'path', 'count', 'tap'):
                     yield who, st[k]
             if t in ('reveal', 'celebrate') and st.get('text'):
                 yield who, st['text']
-            for coll in ('options', 'targets', 'decoys'):
+            for coll in (('targets',) if always_only else ('options', 'targets', 'decoys')):
                 for o in st.get(coll, []) or []:
                     if isinstance(o, dict) and o.get('says'):
                         yield who, o['says']
@@ -286,6 +287,7 @@ def validate_all(root, quick=False, verbose=True):
             man = load_json(man_p, rep) or {}
             lines = man.get('lines', {})
             speech = 0.0
+            always = set(spoken_lines(ep, always_only=True))
             for who, text in spoken_lines(ep):
                 if not text:
                     continue
@@ -293,10 +295,11 @@ def validate_all(root, quick=False, verbose=True):
                 if not e:
                     rep.err(name, f'no audio for line: {who}|{text[:50]}')
                     continue
-                speech += e.get('dur', 0)
+                if (who, text) in always:
+                    speech += e.get('dur', 0)
                 if not os.path.exists(os.path.join(d, 'audio', e['file'])):
                     rep.err(name, f'missing audio file {e["file"]}')
-            n_lines = sum(1 for _ in spoken_lines(ep))
+            n_lines = len(always)
             stats[name]['speech_secs'] = speech + n_lines * LINE_OVERHEAD_SECS + len(ep.get('chapters', [])) * CHAPTER_OVERHEAD_SECS
         else:
             rep.err(name, 'no audio/manifest.json (run tools/build.py)')

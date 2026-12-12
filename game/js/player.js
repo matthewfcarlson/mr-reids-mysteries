@@ -124,6 +124,17 @@ function idleHinter(fn) {
   return () => clearInterval(iv);
 }
 
+/** Test mode: is the element really what a finger at its centre would hit? */
+function assertTappable(e, what) {
+  if (!TEST || !e) return;
+  const r = e.getBoundingClientRect();
+  const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+  if (!hit || !(hit === e || e.contains(hit))) {
+    const desc = hit ? (hit.closest('[id]')?.id || hit.className || hit.tagName) : 'nothing';
+    window.__errors = (window.__errors || []).concat(`${window.__step}: ${what} is covered by ${desc} (not tappable)`);
+  }
+}
+
 /** In ?test=1 mode the puzzle drives itself. */
 function testDrive(fn) {
   if (TEST && !window.__noDrive) setTimeout(() => fn().catch(e => { window.__errors = (window.__errors || []).concat(String(e)); }), 20);
@@ -286,6 +297,7 @@ const STEPS = {
       sayAsync(who, st.hint || line('hint'));
     });
     testDrive(async () => {
+      cards.forEach(c => assertTappable(c, 'choice card'));
       const wrong = cards.find(c => !c._opt.correct);
       if (wrong) { await pickCard(wrong); }
       await pickCard(correctCards()[0]);
@@ -351,6 +363,8 @@ const STEPS = {
       sayAsync(who, st.hint || line('hintFind'));
     });
     testDrive(async () => {
+      await sleep(600); // let pop-in finish
+      all.forEach((x, i) => assertTappable(x.el, `find item ${x.spec.art}`));
       if (decoys[0]) await pickEl(decoys[0].el);
       for (const t of targets) { await pickEl(t.el); await sleep(30); }
     });
@@ -401,7 +415,7 @@ const STEPS = {
     const ctx = pushCtx({ targets: [], onActivate: stepOn, onMove: () => true });
     setNext();
     const stopHint = idleHinter(() => { if (dots[idx]) stage.animate(dots[idx].id, 'wiggle', 1500); sayAsync(who, st.hint || line('hintPath')); });
-    testDrive(async () => { while (idx < dots.length) { await stepOn(dots[idx].el); await sleep(10); } });
+    testDrive(async () => { dots.forEach(d => { d.el.classList.add('hot'); }); assertTappable(dots[0].el, 'first path step'); while (idx < dots.length) { await stepOn(dots[idx].el); await sleep(10); } });
     try { await done; } finally {
       stopHint(); popCtx(ctx);
       if (!st.keep) for (const d of dots) stage.removeSprite(d.id, false);
@@ -461,7 +475,7 @@ const STEPS = {
       if (left) { stage.animate(left.id, 'wiggle', 1500); input.setTargets(ctx, ctx.targets, left.el); }
       sayAsync(who, st.hint || line('hintCount'));
     });
-    testDrive(async () => { for (const it of items) { await countOne(it.el); } });
+    testDrive(async () => { await sleep(600); items.forEach(it => assertTappable(it.el, `count item ${st.art}`)); for (const it of items) { await countOne(it.el); } });
     try { await done; } finally {
       stopHint(); popCtx(ctx); stage.hideTray();
       for (const it of items) stage.removeSprite(it.id, false);
@@ -494,7 +508,7 @@ const STEPS = {
     };
     const ctx = pushCtx({ targets: [s.el], onActivate: hit, onMove: () => true });
     const stopHint = idleHinter(() => { stage.animate(id, 'wiggle', 1500); sayAsync(who, st.hint || st.prompt); });
-    testDrive(async () => { for (let i = 0; i < times; i++) await hit(); });
+    testDrive(async () => { assertTappable(s.el, `tap target ${id}`); for (let i = 0; i < times; i++) await hit(); });
     try { await done; } finally { stopHint(); popCtx(ctx); s.el.classList.remove('hot'); }
   },
 };

@@ -13,4 +13,4 @@
   - `#4a3428` outlines;
   - check it with `game/gallery.html`.
 - **Audio:** `audio/*.ogg` is generated. Don't hand-edit manifests.
-- **Device access:** `ssh mcarlson@bazzite`. The install is in `~/.local/share/mr-reid-mysteries` and its logs are `update.log` and `launch.log`. Its disk is nearly full, so keep assets small.
+- **On the device:** the install is in `~/.local/share/mr-reid-mysteries`, with logs in `update.log` and `launch.log`. Its disk is nearly full, so keep assets small.

@@ -40,6 +40,9 @@ body.hideCursor, body.hideCursor * { cursor: none !important; }
 .layer { position: absolute; inset: 0; pointer-events: none; isolation: isolate; }
 #props { z-index: 1; } #actors { z-index: 2; } #overlay { z-index: 3; } #fx { z-index: 4; } #hud { z-index: 5; } #screen { z-index: 6; }
 .layer > * { pointer-events: auto; }
+#props > .sprite, #actors > .sprite { pointer-events: none; }
+#props > .sprite.hot, #actors > .sprite.hot { pointer-events: auto; }
+#tray, #tray * { pointer-events: none !important; }
 #fx, #fx > * { pointer-events: none; }
 .hidden { display: none !important; }
 
@@ -114,7 +117,9 @@ body.hideCursor, body.hideCursor * { cursor: none !important; }
   padding: .6cqh 1.2cqw;
   box-shadow: 0 .5cqw 0 #4a342833;
   animation: captionIn .3s ease-out;
+  pointer-events: none; /* taps go through to puzzle items underneath */
 }
+#caption #capReplay { pointer-events: auto; }
 @keyframes captionIn { from { transform: translateY(30%); opacity: 0; } to { transform: none; opacity: 1; } }
 #capFace {
   flex: 0 0 auto; width: 6.5cqw; height: 6.5cqw; border-radius: 50%;

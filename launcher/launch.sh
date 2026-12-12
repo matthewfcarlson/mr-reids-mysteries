@@ -44,9 +44,9 @@ flatpak run --branch=stable --arch=x86_64 com.google.Chrome \
   --app="http://127.0.0.1:$PORT/game/" &
 CHROME=$!
 
-# Whichever ends first (Bye-bye button stops the server; Steam "Exit game" kills Chrome), stop the other.
-wait -n "$SERVER" "$CHROME"
-kill "$SERVER" 2>/dev/null
+cleanup() {
+  trap - TERM INT HUP EXIT
+  kill "$SERVER" 2>/dev/null
 kill "$CHROME" 2>/dev/null
 # Chrome runs inside the flatpak sandbox, so killing `flatpak run` doesn't always reach it.
 # Match only our dedicated profile so a normal Chrome window is never touched.
@@ -57,5 +57,9 @@ for _ in 1 2 3 4 5 6; do
   sleep 0.5
 done
 pkill -KILL -f -- "$PAT" 2>/dev/null
-wait 2>/dev/null
 echo "=== $(date '+%F %T') exit"
+}
+# Steam "Exit game" signals us; the Bye-bye button stops the server; closing Chrome ends it too.
+trap cleanup TERM INT HUP EXIT
+wait -n "$SERVER" "$CHROME"
+cleanup

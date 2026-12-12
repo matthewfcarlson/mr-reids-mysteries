@@ -96,6 +96,32 @@
           "text": "I baked yummy cookies, and now they are gone!"
         },
         {
+          "type": "say",
+          "who": "reid",
+          "text": "Wait. What does a cookie look like?",
+          "emote": "thinking"
+        },
+        {
+          "type": "choose",
+          "who": "reid",
+          "prompt": "Which one is a cookie?",
+          "options": [
+            {
+              "art": "cookie",
+              "correct": true
+            },
+            {
+              "art": "apple",
+              "says": "That's a red apple! Crunch crunch."
+            },
+            {
+              "art": "banana",
+              "says": "That's a yellow banana!"
+            }
+          ],
+          "success": "Yes! A round cookie with chocolate chips. Yum!"
+        },
+        {
           "type": "emote",
           "who": "reid",
           "emote": "surprised"
@@ -431,6 +457,35 @@
           "success": "You found all my strawberries! Thank you!"
         },
         {
+          "type": "say",
+          "who": "bunny",
+          "text": "Thank you! Can I give you a flower?",
+          "anim": "hop"
+        },
+        {
+          "type": "choose",
+          "who": "bunny",
+          "prompt": "Which flower is pink?",
+          "options": [
+            {
+              "art": "flower",
+              "color": "#ff7eb6",
+              "correct": true
+            },
+            {
+              "art": "flower",
+              "color": "#58a6ff",
+              "says": "That one is blue, like the sky!"
+            },
+            {
+              "art": "flower",
+              "color": "#ffd23f",
+              "says": "That one is yellow, like the sun!"
+            }
+          ],
+          "success": "A pink flower for you! So pretty!"
+        },
+        {
           "type": "emote",
           "who": "bunny",
           "emote": "happy"
@@ -642,6 +697,20 @@
           "success": "Four balloons! Mouse is planning a party, for sure!"
         },
         {
+          "type": "say",
+          "who": "duck",
+          "text": "Before you go, my babies want to say hi!"
+        },
+        {
+          "type": "count",
+          "who": "duck",
+          "art": "chick",
+          "n": 3,
+          "size": 15,
+          "prompt": "Let's count Duck's baby chicks!",
+          "success": "Three baby chicks! Peep peep peep!"
+        },
+        {
           "type": "remove",
           "id": "duck"
         },
@@ -734,39 +803,39 @@
           "points": [
             [
               38,
-              94
+              88
             ],
             [
               44,
-              89
+              84
             ],
             [
               50,
-              94
+              88
             ],
             [
               56,
-              89
+              84
             ],
             [
               62,
-              94
+              88
             ],
             [
               68,
-              89
+              84
             ],
             [
               74,
-              94
+              88
             ],
             [
               80,
-              89
+              84
             ],
             [
               86,
-              94
+              88
             ]
           ],
           "success": "The footprints go back to Grandma's house!"
@@ -1110,7 +1179,7 @@
         },
         {
           "type": "celebrate",
-          "text": "Mystery solved! Happy birthday, Mouse!",
+          "text": "You solved the Case of the Missing Cookies! Great job, detectives!",
           "music": "party"
         }
       ]
@@ -1202,7 +1271,7 @@
         {
           "type": "say",
           "who": "reid",
-          "text": "Look at the window. So many twinkly stars!"
+          "text": "Look! Pip has glow-in-the-dark stars on the wall!"
         },
         {
           "type": "count",
@@ -1213,19 +1282,19 @@
           "size": 11,
           "positions": [
             [
-              35,
-              32
+              32,
+              50
             ],
             [
               50,
-              24
+              46
             ],
             [
-              65,
-              32
+              68,
+              50
             ]
           ],
-          "prompt": "Let's count the stars!",
+          "prompt": "Let's count the twinkly stars!",
           "success": "Three twinkly stars!"
         },
         {
@@ -1247,6 +1316,31 @@
             }
           ],
           "success": "The big cozy blanket! Ahh, so warm."
+        },
+        {
+          "type": "say",
+          "who": "reid",
+          "text": "Before bed, we brush our teeth!"
+        },
+        {
+          "type": "choose",
+          "who": "reid",
+          "prompt": "What do we use to brush our teeth?",
+          "options": [
+            {
+              "art": "toothbrush",
+              "correct": true
+            },
+            {
+              "art": "spoon",
+              "says": "A spoon is for eating soup!"
+            },
+            {
+              "art": "crayon",
+              "says": "A crayon is for drawing!"
+            }
+          ],
+          "success": "A toothbrush! Brush brush brush!"
         },
         {
           "type": "say",
