@@ -107,24 +107,24 @@ body.hideCursor, body.hideCursor * { cursor: none !important; }
 #replayBtn { position: absolute; top: 2cqh; left: 1.5cqw; background: var(--sky); color: #fff; opacity: .9; }
 
 #caption {
-  position: absolute; left: 3cqw; right: 3cqw; bottom: 2.5cqh;
-  min-height: 15cqh;
+  position: absolute; left: 8cqw; right: 8cqw; bottom: 1.5cqh;
+  min-height: 10cqh;
   display: flex; align-items: center; gap: 1.6cqw;
   background: #fffdf7f2; border: .35cqw solid var(--ink); border-radius: 3cqw;
-  padding: 1.2cqh 1.6cqw;
-  box-shadow: 0 .6cqw 0 #4a342833;
+  padding: .6cqh 1.2cqw;
+  box-shadow: 0 .5cqw 0 #4a342833;
   animation: captionIn .3s ease-out;
 }
 @keyframes captionIn { from { transform: translateY(30%); opacity: 0; } to { transform: none; opacity: 1; } }
 #capFace {
-  flex: 0 0 auto; width: 9cqw; height: 9cqw; border-radius: 50%;
+  flex: 0 0 auto; width: 6.5cqw; height: 6.5cqw; border-radius: 50%;
   background: #ffe7b8; border: .3cqw solid var(--ink); overflow: hidden;
   display: flex; align-items: flex-end; justify-content: center;
 }
 #capFace svg { width: 115%; height: 115%; margin-bottom: -18%; }
 #capFace.none { display: none; }
-#capText { flex: 1; font-size: 2.7cqw; font-weight: 600; line-height: 1.25; }
-#capReplay { flex: 0 0 auto; width: 6cqw; height: 6cqw; background: var(--sky); color: #fff; }
+#capText { flex: 1; font-size: 2.3cqw; font-weight: 600; line-height: 1.2; }
+#capReplay { flex: 0 0 auto; width: 5cqw; height: 5cqw; background: var(--sky); color: #fff; }
 
 #nextHint {
   position: absolute; right: 4.5cqw; bottom: 1cqh; width: 5cqw; height: 5cqw;

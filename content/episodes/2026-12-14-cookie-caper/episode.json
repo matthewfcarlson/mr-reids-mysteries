@@ -130,7 +130,7 @@
             {
               "art": "crumb",
               "x": 63,
-              "y": 95,
+              "y": 89,
               "size": 10
             },
             {
@@ -401,7 +401,7 @@
             {
               "art": "strawberry",
               "x": 58,
-              "y": 94,
+              "y": 89,
               "size": 11,
               "rotate": 15
             },
@@ -610,7 +610,7 @@
             {
               "art": "balloon",
               "x": 62,
-              "y": 92,
+              "y": 89,
               "size": 12,
               "color": "#58a6ff"
             },
@@ -626,7 +626,7 @@
             {
               "art": "ball",
               "x": 36,
-              "y": 94,
+              "y": 89,
               "size": 9,
               "color": "#ff9f43",
               "says": "That's a ball! Bounce bounce!"
@@ -952,7 +952,7 @@
             {
               "art": "hat",
               "x": 56,
-              "y": 93,
+              "y": 89,
               "size": 10,
               "color": "#58a6ff"
             },
@@ -1187,7 +1187,7 @@
             {
               "art": "book",
               "x": 50,
-              "y": 96,
+              "y": 89,
               "size": 9,
               "says": "That's a bedtime book!"
             }

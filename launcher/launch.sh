@@ -7,6 +7,11 @@ PORT="${MRM_PORT:-8787}"
 BIN="$BASE/bin"
 PROFILE="$HOME/.var/app/com.google.Chrome/data/mr-reid-profile"
 LOG="$BASE/launch.log"
+# shellcheck disable=SC1091
+[ -f "$BASE/config" ] && . "$BASE/config"
+EXTRA=()
+# Optional: DEBUG_PORT=9222 in config exposes Chrome DevTools on localhost (for remote testing over ssh)
+[ -n "${DEBUG_PORT:-}" ] && EXTRA+=(--remote-debugging-port="$DEBUG_PORT" --remote-allow-origins=http://127.0.0.1:"$DEBUG_PORT")
 exec >>"$LOG" 2>&1
 echo "=== $(date '+%F %T') launch"
 
@@ -35,17 +40,22 @@ flatpak run --branch=stable --arch=x86_64 com.google.Chrome \
   --disable-features=Translate,TranslateUI,MediaRouter \
   --autoplay-policy=no-user-gesture-required \
   --disable-pinch --overscroll-history-navigation=0 \
-  --password-store=basic \
+  --password-store=basic "${EXTRA[@]}" \
   --app="http://127.0.0.1:$PORT/game/" &
 CHROME=$!
 
 # Whichever ends first (Bye-bye button stops the server; Steam "Exit game" kills Chrome), stop the other.
 wait -n "$SERVER" "$CHROME"
 kill "$SERVER" 2>/dev/null
-if kill -0 "$CHROME" 2>/dev/null; then
-  kill "$CHROME" 2>/dev/null
-  sleep 1
-  pgrep -f "mr-reid-profile" >/dev/null && pkill -f "mr-reid-profile"
-fi
+kill "$CHROME" 2>/dev/null
+# Chrome runs inside the flatpak sandbox, so killing `flatpak run` doesn't always reach it.
+# Match only our dedicated profile so a normal Chrome window is never touched.
+PAT='user-data-dir=[^ ]*/mr-reid-profile'
+for _ in 1 2 3 4 5 6; do
+  pgrep -f -- "$PAT" >/dev/null || break
+  pkill -TERM -f -- "$PAT"
+  sleep 0.5
+done
+pkill -KILL -f -- "$PAT" 2>/dev/null
 wait 2>/dev/null
 echo "=== $(date '+%F %T') exit"

@@ -82,7 +82,7 @@ Mr. Reid (`reid`) is the boy detective with a magnifying glass, and Pip (`pip`) 
 - The stage is 16:9. `x` is the horizontal **centre** in % (0 = left, 100 = right). `y` is the **bottom edge** (feet) in % (0 = top, 100 = bottom). `size` is the height in % of stage height.
 - The floor/ground runs from about `y` 70 down to 100. Put characters at **y 88–92**, sized: `reid` 40, `pip` 26, other characters 26–40, and grown-ups (`grandma`, `baker`) 40.
 - Put Reid and Pip on the left (x 16 and 29). Put the friend on the right (x 70–76) with `"flip": true` so they face left.
-- **The caption bar covers roughly y 80–100** while a line is spoken. During puzzles it tucks away after the prompt, but keep **find targets at y ≤ 92** and away from character bodies.
+- **The caption bar covers roughly y 86–100** (the characters' feet) while a line is spoken. During puzzles it tucks away after the prompt, but keep **find targets at y ≤ 90** and away from character bodies.
 - Find targets work best at `size` 10–13. Spread them across the screen (x 8–92).
 
 ## Steps reference
