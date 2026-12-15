@@ -1,0 +1,12 @@
+Rig(
+  size: (300, 460),
+  parts: [
+    (id: "arm_back", parent: Some("body"), pivot: (106, 224)),
+    (id: "leg_back", parent: Some("body"), pivot: (130, 342)),
+    (id: "leg_front", parent: Some("body"), pivot: (170, 342)),
+    (id: "body", parent: None, pivot: (150, 330)),
+    (id: "head", parent: Some("body"), pivot: (150, 200)),
+    (id: "eyelids", parent: Some("head"), pivot: (150, 200)),
+    (id: "arm_point", parent: Some("body"), pivot: (196, 224)),
+  ],
+)

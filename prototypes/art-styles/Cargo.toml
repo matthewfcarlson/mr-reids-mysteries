@@ -1,0 +1,11 @@
+[package]
+name = "art-styles"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+bevy = "0.20.1"
+resvg = "0.51"
+ron = "0.10"
+serde = { version = "1", features = ["derive"] }

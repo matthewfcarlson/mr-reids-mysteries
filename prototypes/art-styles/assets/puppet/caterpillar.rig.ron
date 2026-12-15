@@ -1,0 +1,11 @@
+Rig(
+  size: (240, 140),
+  parts: [
+    (id: "seg5", parent: Some("seg4"), pivot: (26, 128)),
+    (id: "seg4", parent: Some("seg3"), pivot: (56, 128)),
+    (id: "seg3", parent: None, pivot: (89, 128)),
+    (id: "seg2", parent: Some("seg3"), pivot: (122, 128)),
+    (id: "seg1", parent: Some("seg2"), pivot: (155, 128)),
+    (id: "head", parent: Some("seg1"), pivot: (194, 128)),
+  ],
+)

@@ -1,0 +1,9 @@
+Rig(
+  size: (560, 220),
+  parts: [
+    (id: "body", parent: None, pivot: (280, 110)),
+    (id: "flap", parent: Some("body"), pivot: (280, 170)),
+    (id: "light_off", parent: Some("body"), pivot: (500, 38)),
+    (id: "light_on", parent: Some("body"), pivot: (500, 38)),
+  ],
+)

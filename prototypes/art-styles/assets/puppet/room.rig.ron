@@ -1,0 +1,6 @@
+Rig(
+  size: (1920, 1080),
+  parts: [
+    (id: "room", parent: None, pivot: (960, 540)),
+  ],
+)
